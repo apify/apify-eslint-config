@@ -34,10 +34,19 @@ jobs:
           echo "This workflow can only be run on the master branch."
           exit 1
 
+      # Pushes the release commit and tag to the protected master branch.
+      - name: Get Open Source Release Bot token
+        id: app-token
+        uses: apify/actions/get-github-app-token@v1.15.0
+        with:
+          app: apify-open-source-release-bot
+          permissions: |
+            contents: write
+
       - name: Checkout repository
         uses: actions/checkout@v6.1.0
         with:
-          token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0  # Fetch all history for tags
 
       - name: Setup Node.js
