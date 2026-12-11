@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/publish_to_npm.yaml':
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-node@v6.5.0'
+        - 'apify/actions@v1.15.0'
         - 'orhun/git-cliff-action@v4.8.0'
         - 'softprops/action-gh-release@v2.6.2'
 dependencies:
@@ -19,6 +20,11 @@ dependencies:
         commit: 'sha1-249970729cb0ef3589644e2896645e5dc5ba9c38'
         owner_id: 44036562
         repo_id: 189476904
+    'apify/actions@v1.15.0':
+        ref: 'v1.15.0'
+        commit: 'sha1-fdcde7e606040a4668377b94402d43f37acd5b19'
+        owner_id: 24586296
+        repo_id: 1238646352
     'orhun/git-cliff-action@v4.8.0':
         ref: 'v4.8.0'
         commit: 'sha1-f50e11560dce63f7c33227798f90b924471a88b5'
