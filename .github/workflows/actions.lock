@@ -3,6 +3,9 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/check_actions_lock.yaml':
+        - 'actions/checkout@v6.1.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/publish_to_npm.yaml':
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-node@v6.5.0'
@@ -25,6 +28,11 @@ dependencies:
         commit: 'sha1-fdcde7e606040a4668377b94402d43f37acd5b19'
         owner_id: 24586296
         repo_id: 1238646352
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'orhun/git-cliff-action@v4.8.0':
         ref: 'v4.8.0'
         commit: 'sha1-f50e11560dce63f7c33227798f90b924471a88b5'
